@@ -1,0 +1,6 @@
+/* Small extras on top of style.css (the compiled design). */
+.recipe-card.list-view { display: flex; }
+.recipe-card.list-view .recipe-img { width: 14rem; height: auto; flex-shrink: 0; }
+.chip-active { background-color: #059669 !important; color: #fff !important; }
+.toast-fallback { position: fixed; bottom: 24px; right: 24px; background: #065f46; color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+#recipes-grid.list-mode { grid-template-columns: 1fr; }

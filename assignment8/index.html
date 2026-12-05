@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's For Dinner</title>
+  <link rel="icon" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo"><i class="fa-solid fa-utensils"></i></div>
+        <div>
+          <h1>What's For Dinner</h1>
+          <p>Your daily meal inspiration</p>
+        </div>
+      </div>
+      <div class="nav-desktop">
+        <button><i class="fa-solid fa-bookmark"></i></button>
+        <button><i class="fa-solid fa-clock-rotate-left"></i></button>
+        <button><i class="fa-solid fa-gear"></i></button>
+        <i class="avatar fa-solid fa-user"></i>
+      </div>
+      <button id="mobile-menu-btn" class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <div id="mobile-menu" class="container mobile-menu hidden">
+      <button><i class="fa-solid fa-bookmark"></i><span>Saved Recipes</span></button>
+      <button><i class="fa-solid fa-clock-rotate-left"></i><span>Recent</span></button>
+      <button><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="recipe-display-section" class="card hidden">
+      <div class="card-grid">
+        <div class="card-img">
+          <img id="recipe-image" src="" alt="" />
+          <div class="rating-pill">
+            <i class="fa-solid fa-star"></i>
+            <strong id="rating-average"></strong>
+            <span id="rating-quantity"></span>
+          </div>
+          <div class="info-box">
+            <div><i class="fa-solid fa-clock c-orange"></i><p>Prep Time</p><strong id="prep-time-display"></strong></div>
+            <div><i class="fa-solid fa-fire-burner c-red"></i><p>Cook Time</p><strong id="cook-time-display"></strong></div>
+            <div><i class="fa-solid fa-users c-blue"></i><p>Servings</p><strong id="servings-display"></strong></div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="title-row">
+            <div>
+              <div class="badges">
+                <span class="badge green" id="difficulty-badge"></span>
+                <span class="badge blue" id="category-badge"></span>
+              </div>
+              <h2 id="recipe-name"></h2>
+              <p class="name-ar" id="recipe-name-ar"></p>
+              <p class="desc" id="recipe-description"></p>
+            </div>
+            <div class="icon-btns">
+              <button><i class="fa-solid fa-bookmark"></i></button>
+              <button><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+          </div>
+
+          <div id="time-warning" class="warning hidden">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <p class="w-title">Extended Preparation Time</p>
+              <p class="w-text">This recipe requires more than 45 minutes to prepare. Plan accordingly!</p>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-button active" data-tab="ingredients"><i class="fa-solid fa-list-check"></i><span>Ingredients</span></button>
+            <button class="tab-button" data-tab="instructions"><i class="fa-solid fa-book-open"></i><span>Instructions</span></button>
+            <button class="tab-button" data-tab="nutrition"><i class="fa-solid fa-chart-pie"></i><span>Nutrition</span></button>
+            <button class="tab-button" data-tab="tips"><i class="fa-solid fa-lightbulb"></i><span>Chef's Tips</span></button>
+          </div>
+
+          <div id="ingredients-tab" class="tab-content">
+            <div class="ingredients-box"><ul id="ingredients-list"></ul></div>
+          </div>
+          <div id="instructions-tab" class="tab-content hidden">
+            <div id="instructions-list" class="steps"></div>
+          </div>
+          <div id="nutrition-tab" class="tab-content hidden">
+            <div class="nutri-grid">
+              <div class="nutri"><div class="n-left"><span class="n-icon bg-o"><i class="fa-solid fa-fire c-o"></i></span>Calories</div><strong id="calories-value"></strong></div>
+              <div class="nutri"><div class="n-left"><span class="n-icon bg-b"><i class="fa-solid fa-dumbbell c-b"></i></span>Protein</div><strong id="protein-value"></strong></div>
+              <div class="nutri"><div class="n-left"><span class="n-icon bg-y"><i class="fa-solid fa-wheat-awn c-y"></i></span>Carbohydrates</div><strong id="carbs-value"></strong></div>
+              <div class="nutri"><div class="n-left"><span class="n-icon bg-r"><i class="fa-solid fa-droplet c-r"></i></span>Fat</div><strong id="fat-value"></strong></div>
+              <div class="nutri"><div class="n-left"><span class="n-icon bg-g"><i class="fa-solid fa-seedling c-g"></i></span>Fiber</div><strong id="fiber-value"></strong></div>
+              <div class="nutri"><div class="n-left"><span class="n-icon bg-p"><i class="fa-solid fa-cube c-p"></i></span>Sodium</div><strong id="sodium-value"></strong></div>
+            </div>
+          </div>
+          <div id="tips-tab" class="tab-content hidden">
+            <div id="tips-list" class="tips"></div>
+          </div>
+
+          <div class="footer-row">
+            <button id="try-another-btn" class="try-btn"><i class="fa-solid fa-rotate"></i>Try Another Recipe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/meals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
