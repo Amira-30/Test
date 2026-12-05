@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amira Abdelhamid | Front-End Assignments</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0b1020;
@@ -21,7 +21,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     background: radial-gradient(1100px 600px at 85% -10%, #1d2a55 0%, transparent 60%),
                 radial-gradient(900px 500px at 0% 0%, #2a1d4d 0%, transparent 55%),
                 var(--bg);
@@ -46,13 +46,14 @@
     font-size: clamp(30px, 5vw, 46px);
     font-weight: 800;
     margin: 0 0 10px;
-    line-height: 1.25;
+    line-height: 1.2;
+    letter-spacing: -1px;
     background: linear-gradient(90deg, #fff 20%, var(--accent2) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .lead { color: var(--muted); font-size: 16px; margin: 0; max-width: 620px; line-height: 2; }
+  .lead { color: var(--muted); font-size: 16px; margin: 0; max-width: 620px; line-height: 1.8; }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -87,8 +88,8 @@
     color: var(--accent);
     letter-spacing: 1px;
   }
-  .card h2 { font-size: 19px; margin: 6px 0 4px; font-weight: 600; line-height: 1.5; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .card h2 { font-size: 19px; margin: 6px 0 4px; font-weight: 600; line-height: 1.4; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
   .go {
     display: inline-block;
     margin-top: 16px;
@@ -112,95 +113,95 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">Route Academy · Front-End</span>
-      <h1>أميرة عبد الحميد</h1>
-      <p class="lead">كل مشاريع الكورس في مكان واحد: HTML و CSS و JavaScript و Bootstrap. اضغطي على أي مشروع عشان يفتح.</p>
+      <span class="eyebrow">Route Academy &middot; Front-End</span>
+      <h1>Amira Abdelhamid</h1>
+      <p class="lead">All my course projects in one place: HTML, CSS, JavaScript and Bootstrap. Click any card to open the project.</p>
     </header>
 
     <main class="grid">
       <a class="card" href="assignment1/">
         <span class="num">01</span>
         <h2>Portfolio</h2>
-        <p>صفحة شخصية</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Personal site</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment2/">
         <span class="num">02</span>
         <h2>FitCore Gym</h2>
-        <p>نادي رياضي</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Gym landing page</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment3/">
         <span class="num">03</span>
         <h2>DJI Mavic 4 Pro</h2>
-        <p>صفحة منتج</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Product page</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment4/">
         <span class="num">04</span>
         <h2>The UX Review</h2>
-        <p>مدونة</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Blog</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment5/">
         <span class="num">05</span>
-        <h2>مدبّر</h2>
-        <p>لوحة تحكم مالية</p>
-        <span class="go">افتح المشروع ←</span>
+        <h2>Mudabbir</h2>
+        <p>Finance dashboard</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment6/">
         <span class="num">06</span>
         <h2>Games Arena</h2>
-        <p>متجر ألعاب</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Games store</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment7/">
         <span class="num">07</span>
         <h2>JS Challenges</h2>
-        <p>تحديات جافاسكريبت</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>JavaScript exercises</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment8/">
         <span class="num">08</span>
         <h2>What&#x27;s For Dinner</h2>
-        <p>وصفات</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Recipe app</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment9/">
         <span class="num">09</span>
         <h2>ContactHub</h2>
-        <p>إدارة جهات الاتصال</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Contact manager</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment10/">
         <span class="num">10</span>
-        <h2>أحمد حسن</h2>
-        <p>صفحة شخصية</p>
-        <span class="go">افتح المشروع ←</span>
+        <h2>Ahmed Hassan</h2>
+        <p>Personal page</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment11/">
         <span class="num">11</span>
         <h2>COSMOS</h2>
-        <p>لوحة فضاء</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Space dashboard</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="assignment-bootstrap-exam/">
         <span class="num">12</span>
         <h2>Clarity</h2>
-        <p>امتحان بوتستراب</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Bootstrap exam</p>
+        <span class="go">Open project &rarr;</span>
       </a>
       <a class="card" href="nutriplan/">
         <span class="num">13</span>
         <h2>NutriPlan</h2>
-        <p>تطبيق تغذية</p>
-        <span class="go">افتح المشروع ←</span>
+        <p>Nutrition app</p>
+        <span class="go">Open project &rarr;</span>
       </a>
     </main>
 
     <footer>
-      <span>13 مشروع · Route Academy</span>
-      <a href="https://github.com/Amira-30/Test">الكود على GitHub</a>
+      <span>13 projects &middot; Route Academy</span>
+      <a href="https://github.com/Amira-30/Test">View the code on GitHub</a>
     </footer>
   </div>
 </body>
