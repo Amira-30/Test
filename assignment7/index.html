@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignment 7 - JS Challenges</title><style>
+body{font-family:Tahoma,Arial,sans-serif;background:#f4f6fb;color:#1f2937;margin:0;line-height:1.7}
+header{background:#4f46e5;color:#fff;padding:28px 16px;text-align:center}header h1{margin:0 0 6px}
+main{max-width:860px;margin:auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}nav a{background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:4px 10px;text-decoration:none;color:#4f46e5;font-weight:bold}
+.card{background:#fff;border-radius:10px;padding:18px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{margin-top:0;color:#4338ca;font-size:1.2rem}.tag{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:12px;padding:1px 10px;margin:2px;font-size:.8rem}
+pre{direction:ltr;text-align:left;background:#111827;color:#e5e7eb;padding:14px;border-radius:8px;overflow-x:auto;font-size:.9rem}
+.ex{background:#f3f4f6;color:#1f2937;white-space:pre-wrap}.label{font-weight:bold;color:#6b7280}
+</style></head><body><header><h1>Assignment 7: JS Challenges</h1><p>20 سؤال: variables, datatypes, if, switch, loops</p></header><main><nav><a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a><a href="#q4">4</a><a href="#q5">5</a><a href="#q6">6</a><a href="#q7">7</a><a href="#q8">8</a><a href="#q9">9</a><a href="#q10">10</a><a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a><a href="#q16">16</a><a href="#q17">17</a><a href="#q18">18</a><a href="#q19">19</a><a href="#q20">20</a></nav><section class="card" id="q1"><h2>سؤال 1: Personalized Greeting</h2><p dir="ltr" style="text-align:left">Ask user for their name and age, then display a personalized message using console.log()</p><div class="label">أمثلة</div><pre class="ex">name = "Ahmed", age = "20"  -&gt;  "Hello Ahmed! You are 20 years old and you were born around 2006"
+name = "Sara", age = "25"  -&gt;  "Hello Sara! You are 25 years old and you were born around 1999"</pre><div class="label">الحل</div><pre>let name = prompt("Enter your name:");
+let age = Number(prompt("Enter your age:"));
+let birthYear = new Date().getFullYear() - age;
+console.log("Hello " + name + "! You are " + age + " years old and you were born around " + birthYear);</pre><p>بنسأل المستخدم عن الاسم والسن بـ prompt() وبنخزن كل واحد في متغير (variable). الـ prompt بيرجّع دايمًا نص (string) فحوّلنا السن لرقم بـ Number() عشان نقدر نعمل عليه عملية طرح. سنة الميلاد التقريبية = السنة الحالية (new Date().getFullYear()) ناقص السن. وبعدين بندمج النصوص والمتغيرات بالعلامة + (string concatenation) ونطبع بـ console.log().</p><div><span class="tag">prompt()</span><span class="tag">variables</span><span class="tag">arithmetic operators</span><span class="tag">string concatenation</span><span class="tag">console.log()</span></div></section><section class="card" id="q2"><h2>سؤال 2: Currency Converter</h2><p dir="ltr" style="text-align:left">Currency converter: get amount in EGP, convert to USD, EUR, GBP. USD=47.22, EUR=54.35, GBP=61.95</p><div class="label">أمثلة</div><pre class="ex">egp = "1000"  -&gt;  "1000 EGP = $21.18 USD, €18.40 EUR, £16.14 GBP"
+egp = "500"  -&gt;  "500 EGP = $10.58 USD, €9.20 EUR, £8.07 GBP"</pre><div class="label">الحل</div><pre>let egp = Number(prompt("Enter the amount in EGP:"));
+let usd = (egp / 47.22).toFixed(2);
+let eur = (egp / 54.35).toFixed(2);
+let gbp = (egp / 61.95).toFixed(2);
+console.log(`${egp} EGP = $${usd} USD, €${eur} EUR, £${gbp} GBP`);</pre><p>المبلغ بالجنيه بنقسمه على سعر كل عملة (لأن السعر معناه كام جنيه بيساوي دولار واحد). toFixed(2) بتقرّب الناتج لرقمين بعد العلامة العشرية وبترجّعه كنص زي ما السؤال عايز (21.18). استخدمنا template literal (علامة الـ backtick) عشان ندخل المتغيرات جوه النص بـ ${...}. ولاحظي إن علامة $ قبل ${usd} هي علامة الدولار الحرفية.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">arithmetic operators</span><span class="tag">variables</span><span class="tag">string formatting</span></div></section><section class="card" id="q3"><h2>سؤال 3: Even or Odd Checker</h2><p dir="ltr" style="text-align:left">Get a number from user, check if it's even or odd, display result</p><div class="label">أمثلة</div><pre class="ex">"24"  -&gt;  "24 is an even number"
+"17"  -&gt;  "17 is an odd number"
+"100"  -&gt;  "100 is an even number"</pre><div class="label">الحل</div><pre>let num = Number(prompt("Enter a number:"));
+if (num % 2 === 0) {
+  console.log(num + " is an even number");
+} else {
+  console.log(num + " is an odd number");
+}</pre><p>المعامل % (باقي القسمة) بيرجّع الباقي. لو باقي القسمة على 2 بيساوي 0 يبقى الرقم زوجي، غير كده فردي. استخدمنا if / else للاختيار بين حالتين، و=== للمقارنة الصارمة.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">modulus operator</span><span class="tag">if-else</span><span class="tag">string concatenation</span></div></section><section class="card" id="q4"><h2>سؤال 4: Time of Day Greeting</h2><p dir="ltr" style="text-align:left">Declare a variable `hour` and assign it a number between 0 and 23. Use an `if-else if-else` statement to log "Good morning!" (0-11), "Good afternoon!" (12-17), or "Good evening!" (18-23)</p><div class="label">أمثلة</div><pre class="ex">hour = 14  -&gt;  Good afternoon!
+hour = 8  -&gt;  Good morning!
+hour = 20  -&gt;  Good evening!</pre><div class="label">الحل</div><pre>let hour = Number(prompt("Enter the hour (0-23):"));
+if (hour &lt;= 11) {
+  console.log("Good morning!");
+} else if (hour &lt;= 17) {
+  console.log("Good afternoon!");
+} else {
+  console.log("Good evening!");
+}</pre><p>if / else if / else بتفحص الشروط بالترتيب وأول شرط يتحقق هو اللي بيتنفذ. لو الساعة من 0 لـ 11 صباح، لو مش كده بنفحص هل هي لحد 17 (يعني من 12 لـ 17) عصر، وأي حاجة غير كده (18 لـ 23) مساء. مش محتاجين نكتب الحد الأدنى في كل شرط لأن اللي قبله اتفحص خلاص.</p><div><span class="tag">variables</span><span class="tag">if-else statements</span><span class="tag">comparison operators</span><span class="tag">console.log()</span></div></section><section class="card" id="q5"><h2>سؤال 5: Average Score Calculator</h2><p dir="ltr" style="text-align:left">Ask for three subject scores, calculate average and display pass/fail status (pass &gt;= 50)</p><div class="label">أمثلة</div><pre class="ex">score1 = "60", score2 = "70", score3 = "55"  -&gt;  "Average: 61.67, Status: Pass"
+score1 = "40", score2 = "45", score3 = "35"  -&gt;  "Average: 40.00, Status: Fail"
+score1 = "80", score2 = "90", score3 = "85"  -&gt;  "Average: 85.00, Status: Pass"</pre><div class="label">الحل</div><pre>let score1 = Number(prompt("Enter score 1:"));
+let score2 = Number(prompt("Enter score 2:"));
+let score3 = Number(prompt("Enter score 3:"));
+let average = (score1 + score2 + score3) / 3;
+let status;
+if (average &gt;= 50) {
+  status = "Pass";
+} else {
+  status = "Fail";
+}
+console.log("Average: " + average.toFixed(2) + ", Status: " + status);</pre><p>لازم نحوّل كل درجة لرقم بـ Number() وإلا + هتدمجهم كنصوص ("60"+"70" = "6070"). المتوسط = المجموع / 3. لو المتوسط &gt;= 50 النتيجة Pass وإلا Fail. toFixed(2) بتخلي المتوسط دايمًا برقمين عشريين (مثلًا 85.00).</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">arithmetic operators</span><span class="tag">comparison</span><span class="tag">if statement</span></div></section><section class="card" id="q6"><h2>سؤال 6: Simple Calculator</h2><p dir="ltr" style="text-align:left">Get two numbers and an operator (+,-,*,/), perform calculation and display result</p><div class="label">أمثلة</div><pre class="ex">num1 = "10", num2 = "5", operator = "+"  -&gt;  "10 + 5 = 15"
+num1 = "20", num2 = "4", operator = "/"  -&gt;  "20 / 4 = 5"
+num1 = "7", num2 = "3", operator = "*"  -&gt;  "7 * 3 = 21"</pre><div class="label">الحل</div><pre>let num1 = Number(prompt("Enter the first number:"));
+let num2 = Number(prompt("Enter the second number:"));
+let operator = prompt("Enter an operator (+, -, *, /):");
+let result;
+switch (operator) {
+  case "+":
+    result = num1 + num2;
+    break;
+  case "-":
+    result = num1 - num2;
+    break;
+  case "*":
+    result = num1 * num2;
+    break;
+  case "/":
+    result = num1 / num2;
+    break;
+  default:
+    result = "Invalid operator";
+}
+console.log(num1 + " " + operator + " " + num2 + " = " + result);</pre><p>switch بتقارن قيمة operator بكل case. كل case بيخلص بـ break عشان التنفيذ ما يكملش للحالة اللي بعدها. default بتتنفذ لو مفيش تطابق. الناتج بيتطبع بالصيغة المطلوبة.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">switch statement</span><span class="tag">arithmetic operators</span><span class="tag">string formatting</span></div></section><section class="card" id="q7"><h2>سؤال 7: Multiplication Table</h2><p dir="ltr" style="text-align:left">Get a number, print its multiplication table from 1 to 10 with formatting</p><div class="label">أمثلة</div><pre class="ex">num = "7"  -&gt;  "7 x 1 = 7\n7 x 2 = 14\n...\n7 x 10 = 70"
+num = "5"  -&gt;  "5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50"
+num = "3"  -&gt;  "3 x 1 = 3\n3 x 2 = 6\n...\n3 x 10 = 30"</pre><div class="label">الحل</div><pre>let num = Number(prompt("Enter a number:"));
+let table = "";
+for (let i = 1; i &lt;= 10; i++) {
+  table += num + " x " + i + " = " + (num * i);
+  if (i &lt; 10) {
+    table += "\n";
+  }
+}
+console.log(table);</pre><p>حلقة for من 1 لـ 10. في كل لفة بنضيف سطر على النص table باستخدام += . "\n" هي سطر جديد، وحطيناها بين الأسطر بس (مش بعد آخر سطر) عشان ما يبقاش في سطر فاضي في الآخر. الأقواس حوالين (num * i) مهمة عشان الضرب يتحسب قبل الدمج.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">for loop</span><span class="tag">arithmetic operators</span><span class="tag">string formatting</span></div></section><section class="card" id="q8"><h2>سؤال 8: Even Numbers Printer</h2><p dir="ltr" style="text-align:left">Use a `for` loop to print even numbers from 2 to 10</p><div class="label">أمثلة</div><pre class="ex">None  -&gt;  246810</pre><div class="label">الحل</div><pre>let output = "";
+for (let i = 2; i &lt;= 10; i += 2) {
+  output += i;
+}
+console.log(output);</pre><p>الحلقة بتبدأ من 2 وبتزود 2 في كل مرة (i += 2) لحد 10 فتطلع الأرقام الزوجية. السؤال عايز الناتج 246810 ملزوق في سطر واحد، فبنجمع الأرقام في نص output (نص فاضي + رقم = نص) ونطبعه مرة واحدة بعد الحلقة.</p><div><span class="tag">for loop</span><span class="tag">arithmetic operators</span><span class="tag">console.log()</span></div></section><section class="card" id="q9"><h2>سؤال 9: Factorial Calculator</h2><p dir="ltr" style="text-align:left">Use a `for` loop to calculate the factorial of 5 (5*4*3*2*1). Log the final result, not the intermediate steps</p><div class="label">أمثلة</div><pre class="ex">N/A  -&gt;  120</pre><div class="label">الحل</div><pre>let factorial = 1;
+for (let i = 5; i &gt;= 1; i--) {
+  factorial *= i;
+}
+console.log(factorial);</pre><p>المضروب 5! = 5*4*3*2*1. بنبدأ المتغير بـ 1 (العنصر المحايد للضرب) وبنضرب فيه كل رقم من 5 نازل لـ 1. بنطبع النتيجة النهائية بس بره الحلقة = 120.</p><div><span class="tag">for loop</span><span class="tag">variables</span><span class="tag">arithmetic operators</span><span class="tag">accumulator pattern</span></div></section><section class="card" id="q10"><h2>سؤال 10: Smallest Integer Finder</h2><p dir="ltr" style="text-align:left">Use a `while` loop to find the smallest integer `n` such that `n * n` is greater than 50. Log `n`</p><div class="label">أمثلة</div><pre class="ex">None  -&gt;  8</pre><div class="label">الحل</div><pre>let n = 1;
+while (n * n &lt;= 50) {
+  n++;
+}
+console.log(n);</pre><p>while بتكرر طول ما الشرط صحيح. بنزود n طول ما n*n لسه أقل من أو يساوي 50. أول ما n*n تبقى أكبر من 50 الحلقة بتقف و n هي أصغر رقم يحقق ده. 7*7=49 (لسه)، 8*8=64 (وقفنا) فالناتج 8.</p><div><span class="tag">while loop</span><span class="tag">arithmetic operators</span><span class="tag">comparison operators</span><span class="tag">increment</span></div></section><section class="card" id="q11"><h2>سؤال 11: Value Swapper</h2><p dir="ltr" style="text-align:left">Get two numbers from user, swap their values without using a third variable, display them after swapping</p><div class="label">أمثلة</div><pre class="ex">num1 = "5", num2 = "10"  -&gt;  "After Swapping: num1=10, num2=5"
+num1 = "15", num2 = "25"  -&gt;  "After Swapping: num1=25, num2=15"
+num1 = "7", num2 = "3"  -&gt;  "After Swapping: num1=3, num2=7"</pre><div class="label">الحل</div><pre>let num1 = Number(prompt("Enter the first number:"));
+let num2 = Number(prompt("Enter the second number:"));
+num1 = num1 + num2;
+num2 = num1 - num2;
+num1 = num1 - num2;
+console.log("After Swapping: num1=" + num1 + ", num2=" + num2);</pre><p>تبديل من غير متغير تالت بالجمع والطرح. مثال 5 و 10: num1 = 15. num2 = 15-10 = 5 (القيمة القديمة لـ num1). num1 = 15-5 = 10 (القيمة القديمة لـ num2). كده اتبدلوا. لازم Number() وإلا + هتدمج نصوص.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">arithmetic operators</span><span class="tag">console.log()</span><span class="tag">variable reassignment</span></div></section><section class="card" id="q12"><h2>سؤال 12: Movie Access Checker</h2><p dir="ltr" style="text-align:left">Get user age and ticket status, determine if can enter movie (age &gt;= 18 OR hasTicket)</p><div class="label">أمثلة</div><pre class="ex">age = "16", hasTicket = "yes"  -&gt;  "Access granted: true"
+age = "20", hasTicket = "no"  -&gt;  "Access granted: true"
+age = "15", hasTicket = "no"  -&gt;  "Access granted: false"</pre><div class="label">الحل</div><pre>let age = Number(prompt("Enter your age:"));
+let hasTicket = prompt("Do you have a ticket? (yes/no):");
+let access = age &gt;= 18 || hasTicket === "yes";
+console.log("Access granted: " + access);</pre><p>المعامل المنطقي || (OR) بيرجّع true لو واحد من الشرطين على الأقل صحيح. الشرط الأول السن &gt;= 18 والتاني إن التذكرة "yes". النتيجة قيمة boolean (true/false) وبتتحول لنص لما ندمجها.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">Boolean()</span><span class="tag">logical operators (||)</span><span class="tag">comparison</span><span class="tag">if statement</span></div></section><section class="card" id="q13"><h2>سؤال 13: Largest Number Finder</h2><p dir="ltr" style="text-align:left">Get three numbers, find and display the largest using nested if statements</p><div class="label">أمثلة</div><pre class="ex">a = "45", b = "67", c = "23"  -&gt;  "Largest number is: 67"
+a = "100", b = "50", c = "75"  -&gt;  "Largest number is: 100"
+a = "12", b = "30", c = "85"  -&gt;  "Largest number is: 85"</pre><div class="label">الحل</div><pre>let a = Number(prompt("Enter the first number:"));
+let b = Number(prompt("Enter the second number:"));
+let c = Number(prompt("Enter the third number:"));
+let largest;
+if (a &gt;= b) {
+  if (a &gt;= c) {
+    largest = a;
+  } else {
+    largest = c;
+  }
+} else {
+  if (b &gt;= c) {
+    largest = b;
+  } else {
+    largest = c;
+  }
+}
+console.log("Largest number is: " + largest);</pre><p>السؤال طالب nested if (if جوه if). نقارن a مع b الأول، والأكبر فيهم نقارنه مع c. استخدمنا &gt;= عشان لو في رقمين متساويين (20 و 20 و 15) الحل يشتغل صح.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">comparison operators</span><span class="tag">nested if-else statements</span></div></section><section class="card" id="q14"><h2>سؤال 14: Salary Calculator</h2><p dir="ltr" style="text-align:left">Ask for hours worked and hourly rate, calculate salary with overtime (&gt;40 hrs = 1.5x rate)</p><div class="label">أمثلة</div><pre class="ex">hours = "45", rate = "20"  -&gt;  "Regular: $800, Overtime: $150, Total: $950"
+hours = "35", rate = "15"  -&gt;  "Regular: $525, Overtime: $0, Total: $525"
+hours = "50", rate = "25"  -&gt;  "Regular: $1000, Overtime: $375, Total: $1375"</pre><div class="label">الحل</div><pre>let hours = Number(prompt("Enter hours worked:"));
+let rate = Number(prompt("Enter hourly rate:"));
+let regular;
+let overtime;
+if (hours &gt; 40) {
+  regular = 40 * rate;
+  overtime = (hours - 40) * rate * 1.5;
+} else {
+  regular = hours * rate;
+  overtime = 0;
+}
+let total = regular + overtime;
+console.log("Regular: $" + regular + ", Overtime: $" + overtime + ", Total: $" + total);</pre><p>أول 40 ساعة بسعر عادي. أي ساعة فوق الـ 40 بتتحسب بـ 1.5 ضعف السعر. مثال 45 ساعة و 20 للساعة: العادي 800 والإضافي 5*20*1.5 = 150 فالإجمالي 950. لو الساعات 40 أو أقل الإضافي = 0.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">if-else</span><span class="tag">arithmetic operators</span><span class="tag">multiple calculations</span></div></section><section class="card" id="q15"><h2>سؤال 15: BMI Calculator</h2><p dir="ltr" style="text-align:left">BMI Calculator: get weight(kg) and height(m), calculate BMI, categorize. Categories: Underweight(&lt;18.5), Normal(18.5-24.9), Overweight(25-29.9), Obese(30+)</p><div class="label">أمثلة</div><pre class="ex">weight = "70", height = "1.75"  -&gt;  "BMI: 22.86 - Normal weight"
+weight = "90", height = "1.80"  -&gt;  "BMI: 27.78 - Overweight"
+weight = "55", height = "1.70"  -&gt;  "BMI: 19.03 - Normal weight"</pre><div class="label">الحل</div><pre>let weight = Number(prompt("Enter weight (kg):"));
+let height = Number(prompt("Enter height (m):"));
+let bmi = weight / (height * height);
+let category;
+if (bmi &lt; 18.5) {
+  category = "Underweight";
+} else if (bmi &lt; 25) {
+  category = "Normal weight";
+} else if (bmi &lt; 30) {
+  category = "Overweight";
+} else {
+  category = "Obese";
+}
+console.log("BMI: " + bmi.toFixed(2) + " - " + category);</pre><p>BMI = الوزن / (الطول × الطول). التصنيف بـ if / else if: أقل من 18.5 Underweight، لحد 24.9 Normal weight، لحد 29.9 Overweight، و30 فأكتر Obese. كتبنا &lt; 25 بدل &lt;= 24.9 عشان ما نضيعش قيم زي 24.95. والرقم بيتطبع برقمين عشريين بـ toFixed(2).</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">division</span><span class="tag">arithmetic</span><span class="tag">if-else ladder</span><span class="tag">formatting</span></div></section><section class="card" id="q16"><h2>سؤال 16: Shopping Cart Total</h2><p dir="ltr" style="text-align:left">Get purchase amount, calculate tax (10%), discount if &gt; $100 (5% off), final price</p><div class="label">أمثلة</div><pre class="ex">amount = "120"  -&gt;  "Subtotal: $120, Tax: $12, Discount: $6, Final: $126"
+amount = "80"  -&gt;  "Subtotal: $80, Tax: $8, Discount: $0, Final: $88"
+amount = "200"  -&gt;  "Subtotal: $200, Tax: $20, Discount: $10, Final: $210"</pre><div class="label">الحل</div><pre>let amount = Number(prompt("Enter the purchase amount:"));
+let tax = amount * 0.10;
+let discount = 0;
+if (amount &gt; 100) {
+  discount = amount * 0.05;
+}
+let final = amount + tax - discount;
+console.log("Subtotal: $" + amount + ", Tax: $" + tax + ", Discount: $" + discount + ", Final: $" + final);</pre><p>الضريبة 10% دايمًا. الخصم 5% بس لو المبلغ أكبر من 100 (لاحظي: 100 بالظبط مفيش خصم). السعر النهائي = المبلغ + الضريبة - الخصم. مثال 120: ضريبة 12، خصم 6، النهائي 126.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">arithmetic</span><span class="tag">if statement</span><span class="tag">multiple calculations</span></div></section><section class="card" id="q17"><h2>سؤال 17: ATM Simulator</h2><p dir="ltr" style="text-align:left">Create a simple ATM: get operation (1:Balance, 2:Withdraw, 3:Deposit) and amount, process it</p><div class="label">أمثلة</div><pre class="ex">operation = "2", amount = "100", currentBalance = "500"  -&gt;  "Withdrew $100. New balance: $400"
+operation = "3", amount = "200", currentBalance = "500"  -&gt;  "Deposited $200. New balance: $700"
+operation = "1", currentBalance = "500"  -&gt;  "Your balance is: $500"</pre><div class="label">الحل</div><pre>let operation = prompt("Choose operation (1: Balance, 2: Withdraw, 3: Deposit):");
+let amount;
+if (operation !== "1") {
+  amount = Number(prompt("Enter the amount:"));
+}
+let balance = Number(prompt("Enter your current balance:"));
+if (operation === "1") {
+  console.log("Your balance is: $" + balance);
+} else if (operation === "2") {
+  balance -= amount;
+  console.log("Withdrew $" + amount + ". New balance: $" + balance);
+} else if (operation === "3") {
+  balance += amount;
+  console.log("Deposited $" + amount + ". New balance: $" + balance);
+}</pre><p>ترتيب الإدخال حسب أمثلة المنصة: العملية، وبعدها المبلغ (إلا لو العملية 1 لأن عرض الرصيد مش محتاج مبلغ)، وبعدها الرصيد الحالي. بعد كده if / else if بيختار العملية: 1 نعرض الرصيد، 2 نطرح المبلغ (سحب)، 3 نجمع المبلغ (إيداع).</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">switch statement</span><span class="tag">arithmetic operators</span><span class="tag">variables</span></div></section><section class="card" id="q18"><h2>سؤال 18: FizzBuzz</h2><p dir="ltr" style="text-align:left">Print numbers 1-100, but for multiples of 3 print 'Fizz', for 5 print 'Buzz', for both print 'FizzBuzz'</p><div class="label">أمثلة</div><pre class="ex">N/A  -&gt;  1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz ...</pre><div class="label">الحل</div><pre>let result = [];
+for (let i = 1; i &lt;= 100; i++) {
+  if (i % 15 === 0) {
+    result.push("FizzBuzz");
+  } else if (i % 3 === 0) {
+    result.push("Fizz");
+  } else if (i % 5 === 0) {
+    result.push("Buzz");
+  } else {
+    result.push(i);
+  }
+}
+console.log(result.join(" "));</pre><p>مشهورة جدًا في المقابلات. لازم نفحص الأول المضاعف المشترك (15 = 3×5) وإلا هيتطبع Fizz بس. بعدين 3 ثم 5 ثم الرقم نفسه. حطينا النتائج في array ودمجناها بمسافة بـ join(" ") عشان تظهر في سطر واحد زي المطلوب.</p><div><span class="tag">for loop</span><span class="tag">modulus operator</span><span class="tag">if-else statements</span><span class="tag">string concatenation</span><span class="tag">console.log()</span></div></section><section class="card" id="q19"><h2>سؤال 19: Star Pattern Printer</h2><p dir="ltr" style="text-align:left">The Left Triangular Star Pattern involves printing a series of stars in a left-aligned triangular shape. As you progress through the pattern, the number of stars per line increases incrementally, forming a triangular structure.</p><div class="label">أمثلة</div><pre class="ex">rows = "5"  -&gt;  *
+**
+***
+****
+*****
+rows = "3"  -&gt;  *
+**
+***
+rows = "4"  -&gt;  *
+**
+***
+****</pre><div class="label">الحل</div><pre>let rows = Number(prompt("Enter the number of rows:"));
+let pattern = "";
+for (let i = 1; i &lt;= rows; i++) {
+  let line = "";
+  for (let j = 1; j &lt;= i; j++) {
+    line += "*";
+  }
+  pattern += line;
+  if (i &lt; rows) {
+    pattern += "\n";
+  }
+}
+console.log(pattern);</pre><p>حلقتين nested loops: الخارجية على الصفوف (i)، والداخلية بتضيف نجوم بعدد رقم الصف (صف 3 = ***). بنجمع الأسطر في نص واحد بفاصل سطر جديد "\n" ونطبعه مرة واحدة.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">nested for loops</span><span class="tag">string concatenation</span><span class="tag">pattern logic</span></div></section><section class="card" id="q20"><h2>سؤال 20: Right Triangle Pattern Printer</h2><p dir="ltr" style="text-align:left">The Right Triangular Star Pattern involves printing a series of stars in a triangular shape, with each line having an incrementally increasing number of stars from left to right. This pattern is an excellent opportunity to practice loops and string concatenation in JavaScript.</p><div class="label">أمثلة</div><pre class="ex">rows = "5"  -&gt;  *
+   **
+  ***
+ ****
+*****
+rows = "3"  -&gt;  *
+ **
+***
+rows = "7"  -&gt;  *
+     **
+    ***
+   ****
+  *****
+ ******
+*******</pre><div class="label">الحل</div><pre>let rows = Number(prompt("Enter the number of rows:"));
+let pattern = "";
+for (let i = 1; i &lt;= rows; i++) {
+  let line = "";
+  for (let s = 1; s &lt;= rows - i; s++) {
+    line += " ";
+  }
+  for (let j = 1; j &lt;= i; j++) {
+    line += "*";
+  }
+  pattern += line;
+  if (i &lt; rows) {
+    pattern += "\n";
+  }
+}
+console.log(pattern);</pre><p>زي السؤال 19 بس النجوم لازم تتراص ناحية اليمين، فقبل النجوم بنضيف مسافات بعدد (rows - i). صف 1 من 5: 4 مسافات و نجمة. حلقة للمسافات وحلقة للنجوم جوه كل صف.</p><div><span class="tag">prompt()</span><span class="tag">Number()</span><span class="tag">for loops</span><span class="tag">string concatenation</span><span class="tag">pattern logic</span></div></section></main></body></html>
